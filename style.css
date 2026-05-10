@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap');
+@import "tailwindcss";
+
+@theme {
+    /* ── Colores ── */
+    --color-cream: #f9f5ef;
+    --color-sand: #b8a99a;
+    --color-muted: #f2ede7;
+    --color-dark: #1c1c1b;
+    --color-warm: #6b6b69;
+    --color-subtle: #c8c4be;
+
+    /* ── Fuentes ── */
+    --font-display: "Cormorant Garamond", serif;
+    --font-body: "Jost", sans-serif;
+
+    /* ── Alturas custom ── */
+    --height-portrait: clamp(280px, 48vw, 460px);
+    --height-gallery: clamp(200px, 38vw, 380px);
+
+    /* ── Letter spacing ── */
+    --tracking-widest2: 0.18em;
+    --tracking-widest3: 0.22em;
+
+    /* ── Animaciones ── */
+    --animate-fade-up: fadeUp 0.7s ease both;
+    --animate-fade-up-1: fadeUp 0.7s 0.15s ease both;
+    --animate-fade-up-2: fadeUp 0.7s 0.30s ease both;
+    --animate-fade-up-3: fadeUp 0.7s 0.45s ease both;
+    --animate-chevron: chevronBounce 2s ease-in-out infinite;
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes chevronBounce {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(6px);
+        }
+    }
+}
+
+/* ── Utilidades custom ── */
+@utility font-display {
+    font-family: var(--font-display);
+}
+
+@utility font-body {
+    font-family: var(--font-body);
+}
+
+@utility h-portrait {
+    height: var(--height-portrait);
+}
+
+@utility h-gallery {
+    height: var(--height-gallery);
+}
+
+@utility tracking-widest2 {
+    letter-spacing: var(--tracking-widest2);
+}
+
+@utility tracking-widest3 {
+    letter-spacing: var(--tracking-widest3);
+}
+
+/* Triángulo decorativo sobre la barra de recuerdos */
+@utility bar-triangle {
+    &::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-bottom: 12px solid var(--color-sand);
+    }
+}
